@@ -3,21 +3,220 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Limber — Stretch. Smile. Repeat.</title>
-    <meta name="description" content="Limber is the free, friendly stretching app. Five-minute routines, gentle mode for every move, sounds, streaks — offline-first, no paywall, no ads." />
-    <meta name="theme-color" content="#23263f" />
+    <title>FlyStretch — Take Flight. Rise Above.</title>
+    <meta name="description" content="FlyStretch is an immersive 3D scroll experience. Rise through the clouds, stretch your limits, and fly." />
+    <meta name="theme-color" content="#05060f" />
     <link rel="icon" type="image/png" href="icons/favicon.png" />
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="Limber" />
-    <meta property="og:title" content="Limber — Stretch. Smile. Repeat." />
-    <meta property="og:description" content="The free, friendly stretching app. Five minutes a day — free, offline, gentle." />
+    <meta property="og:title" content="FlyStretch — Take Flight. Rise Above." />
+    <meta property="og:description" content="An immersive 3D scroll journey through the clouds." />
     <meta property="og:type" content="website" />
-    <script type="module" crossorigin src="./assets/index-CkY0dT-C.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DNDP1x6V.css">
-  <link rel="manifest" href="./manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="./registerSW.js"></script></head>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link rel="preconnect" href="https://unpkg.com" />
+    <link rel="preconnect" href="https://cdn.pixabay.com" />
+    <link rel="stylesheet" href="./styles.css" />
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
   <body>
-    <div id="root"></div>
+    <!-- Loader -->
+    <div class="loader" id="loader">
+      <div class="loader__inner">
+        <div class="loader__ring"></div>
+        <div class="loader__brand">FLY<span>STRETCH</span></div>
+        <div class="loader__bar"><span id="loaderProgress"></span></div>
+        <div class="loader__hint" id="loaderHint">Preparing for takeoff…</div>
+      </div>
+    </div>
+
+    <!-- 3D canvas background -->
+    <canvas id="scene"></canvas>
+
+    <!-- Navigation -->
+    <header class="nav">
+      <a href="#top" class="nav__logo">FLY<span>STRETCH</span></a>
+      <nav class="nav__links">
+        <a href="#ascend" data-scroll>Ascend</a>
+        <a href="#journey" data-scroll>Journey</a>
+        <a href="#above" data-scroll>Above</a>
+        <a href="#routines" data-scroll>Routines</a>
+        <a href="#begin" class="nav__cta" data-scroll>Begin</a>
+      </nav>
+      <button class="nav__burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+    </header>
+
+    <!-- Scroll progress + hint -->
+    <div class="progress"><span id="progressBar"></span></div>
+    <div class="scrollhint" id="scrollHint">
+      <span>Scroll</span>
+      <div class="scrollhint__mouse"><div></div></div>
+    </div>
+
+    <!-- Section navigation dots -->
+    <ul class="dots" id="dots"></ul>
+
+    <main id="content">
+      <!-- HERO -->
+      <section class="section section--hero" id="top" data-section data-title="Take Flight">
+        <div class="hero">
+          <p class="eyebrow reveal">An immersive 3D journey</p>
+          <h1 class="hero__title">
+            <span class="line"><span>Take flight.</span></span>
+            <span class="line"><span>Rise <em>above</em>.</span></span>
+          </h1>
+          <p class="hero__sub reveal">
+            FlyStretch blends motion, breath and altitude. Scroll to launch — let each
+            stretch carry you a little higher above the clouds.
+          </p>
+          <div class="hero__actions reveal">
+            <a href="#ascend" class="btn btn--primary" data-scroll>Start the flight →</a>
+            <a href="#journey" class="btn btn--ghost" data-scroll>Watch the journey</a>
+          </div>
+          <div class="hero__stats reveal">
+            <div><strong data-count="5">0</strong><span>min routines</span></div>
+            <div><strong data-count="3200">0</strong><span>m altitude feel</span></div>
+            <div><strong data-count="100">0</strong><span>% free &amp; calm</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ASCEND -->
+      <section class="section section--ascend" id="ascend" data-section data-title="Ascend">
+        <div class="panel">
+          <p class="eyebrow reveal">01 — Ascend</p>
+          <h2 class="panel__title reveal">Leave the ground behind.</h2>
+          <p class="panel__body reveal">
+            The camera pushes through layered cloud as the world falls away. Every scroll
+            is a breath in — chest open, shoulders down, spine long.
+          </p>
+          <ul class="ticks">
+            <li class="reveal"><b>01</b> Breathe in for four counts</li>
+            <li class="reveal"><b>02</b> Reach the arms overhead</li>
+            <li class="reveal"><b>03</b> Lengthen through the side body</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- JOURNEY / VIDEO 1 (pinned) -->
+      <section class="section section--cinema" id="journey" data-section data-title="The Journey">
+        <div class="cinema">
+          <video class="cinema__video" id="video1" muted loop playsinline preload="metadata"
+                 poster="./media/hero-sky.jpg">
+            <source src="https://cdn.pixabay.com/video/2020/02/13/32290-391434450_large.mp4" type="video/mp4" />
+          </video>
+          <div class="cinema__veil"></div>
+          <div class="cinema__copy">
+            <p class="eyebrow reveal">02 — The Journey</p>
+            <h2 class="cinema__title reveal">A sky that never ends.</h2>
+            <p class="cinema__body reveal">
+              Golden light spills over alpine ridges. This is 4K aerial footage sourced
+              royalty-free — the horizon bending as you climb.
+            </p>
+          </div>
+          <div class="cinema__frame"></div>
+        </div>
+      </section>
+
+      <!-- ABOVE THE CLOUDS / VIDEO 2 -->
+      <section class="section section--cinema cinema--alt" id="above" data-section data-title="Above">
+        <div class="cinema">
+          <video class="cinema__video" id="video2" muted loop playsinline preload="metadata"
+                 poster="./media/peak.jpg">
+            <source src="https://cdn.pixabay.com/video/2024/02/15/200628-913478582_large.mp4" type="video/mp4" />
+          </video>
+          <div class="cinema__veil"></div>
+          <div class="cinema__copy cinema__copy--right">
+            <p class="eyebrow reveal">03 — Above the clouds</p>
+            <h2 class="cinema__title reveal">Silence at altitude.</h2>
+            <p class="cinema__body reveal">
+              Above the weather, the mind settles. Sunlight softens. The body remembers
+              how to be light.
+            </p>
+            <div class="metrics">
+              <div class="metric reveal"><strong>4K</strong><span>Cinematic footage</span></div>
+              <div class="metric reveal"><strong>60fps</strong><span>Buttery motion</span></div>
+              <div class="metric reveal"><strong>∞</strong><span>Loopable calm</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ROUTINES / HORIZONTAL CARDS -->
+      <section class="section section--routines" id="routines" data-section data-title="Routines">
+        <div class="routines">
+          <div class="routines__head">
+            <p class="eyebrow reveal">04 — In-flight routines</p>
+            <h2 class="panel__title reveal">Stretches for the ascent.</h2>
+            <p class="panel__body reveal">Five-minute moves you can do anywhere — desk, cabin, cloud nine.</p>
+          </div>
+          <div class="cards" id="cards">
+            <article class="card" style="--i:0">
+              <img src="./exercises/shoulder-rolls.webp" alt="Shoulder rolls" loading="lazy" />
+              <h3>Shoulder Rolls</h3><p>Soften the tension from long flights.</p><span>2 min</span>
+            </article>
+            <article class="card" style="--i:1">
+              <img src="./exercises/chest-open.webp" alt="Chest opener" loading="lazy" />
+              <h3>Chest Opener</h3><p>Counter the forward hunch, breathe deep.</p><span>3 min</span>
+            </article>
+            <article class="card" style="--i:2">
+              <img src="./exercises/spinal-twist.webp" alt="Spinal twist" loading="lazy" />
+              <h3>Spinal Twist</h3><p>Wring out stiffness, lengthen the spine.</p><span>4 min</span>
+            </article>
+            <article class="card" style="--i:3">
+              <img src="./exercises/hamstring.webp" alt="Hamstring stretch" loading="lazy" />
+              <h3>Hamstring Reach</h3><p>Unlock the back of the legs.</p><span>3 min</span>
+            </article>
+            <article class="card" style="--i:4">
+              <img src="./exercises/neck-stretch.webp" alt="Neck stretch" loading="lazy" />
+              <h3>Neck Release</h3><p>Let the head float, release the jaw.</p><span>2 min</span>
+            </article>
+            <article class="card" style="--i:5">
+              <img src="./exercises/wrist-stretch.webp" alt="Wrist stretch" loading="lazy" />
+              <h3>Wrist Reset</h3><p>For typing, texting, gripping the armrest.</p><span>1 min</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- HORIZON / CTA / VIDEO 3 -->
+      <section class="section section--cinema section--end" id="begin" data-section data-title="Begin">
+        <div class="cinema">
+          <video class="cinema__video" id="video3" muted loop playsinline preload="metadata"
+                 poster="./media/horizon.jpg">
+            <source src="https://cdn.pixabay.com/video/2019/12/18/30337-380728988_large.mp4" type="video/mp4" />
+          </video>
+          <div class="cinema__veil cinema__veil--dark"></div>
+          <div class="endcard">
+            <p class="eyebrow reveal">05 — The horizon</p>
+            <h2 class="endcard__title reveal">Your flight begins now.</h2>
+            <p class="endcard__body reveal">
+              No paywall. No ads. Just you, the sky, and five quiet minutes.
+            </p>
+            <div class="endcard__actions reveal">
+              <a href="#top" class="btn btn--primary" data-scroll>Fly again ↑</a>
+              <a href="#routines" class="btn btn--ghost" data-scroll>Explore routines</a>
+            </div>
+            <p class="endcard__note reveal">Videos courtesy of Pixabay (Pixabay Content License).</p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>© <span id="year"></span> FlyStretch</span>
+        <span>Built with Three.js · GSAP ScrollTrigger</span>
+      </footer>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+    <script type="module" src="./main.js"></script>
   </body>
 </html>
